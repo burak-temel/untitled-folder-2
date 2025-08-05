@@ -1,0 +1,209 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "Notification Service - Communication Metrics",
+    "tags": ["notification-service", "communication-metrics"],
+    "style": "dark",
+    "timezone": "browser",
+    "editable": true,
+    "graphTooltip": 0,
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "refresh": "30s",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Notifications Sent by Channel",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(notifications_sent_total{success=\"true\"}[5m]) * 60",
+            "legendFormat": "{{channel}} (Success)",
+            "refId": "A"
+          },
+          {
+            "expr": "rate(notifications_sent_total{success=\"false\"}[5m]) * 60",
+            "legendFormat": "{{channel}} (Failed)",
+            "refId": "B"
+          }
+        ],
+        "yAxes": [
+          {"label": "notifications/min", "min": 0},
+          {"show": false}
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}
+      },
+      {
+        "id": 2,
+        "title": "Success Rate by Channel",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(notifications_sent_total{success=\"true\"}[5m]) / (rate(notifications_sent_total{success=\"true\"}[5m]) + rate(notifications_sent_total{success=\"false\"}[5m])) * 100",
+            "legendFormat": "{{channel}} Success Rate",
+            "refId": "A"
+          }
+        ],
+        "yAxes": [
+          {"label": "success %", "min": 0, "max": 100},
+          {"show": false}
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}
+      },
+      {
+        "id": 3,
+        "title": "Email Notifications",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "increase(email_notifications_total{success=\"true\"}[1h])",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "palette-classic"},
+            "unit": "short",
+            "min": 0
+          }
+        },
+        "gridPos": {"h": 4, "w": 4, "x": 0, "y": 8}
+      },
+      {
+        "id": 4,
+        "title": "SMS Notifications",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "increase(sms_notifications_total{success=\"true\"}[1h])",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "palette-classic"},
+            "unit": "short",
+            "min": 0
+          }
+        },
+        "gridPos": {"h": 4, "w": 4, "x": 4, "y": 8}
+      },
+      {
+        "id": 5,
+        "title": "Push Notifications",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "increase(push_notifications_total{success=\"true\"}[1h])",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "palette-classic"},
+            "unit": "short",
+            "min": 0
+          }
+        },
+        "gridPos": {"h": 4, "w": 4, "x": 8, "y": 8}
+      },
+      {
+        "id": 6,
+        "title": "Notification Processing Times",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, sum(rate(notification_processing_duration_seconds_bucket[5m])) by (le, operation))",
+            "legendFormat": "{{operation}} (95th percentile)",
+            "refId": "A"
+          },
+          {
+            "expr": "histogram_quantile(0.50, sum(rate(notification_processing_duration_seconds_bucket[5m])) by (le, operation))",
+            "legendFormat": "{{operation}} (median)",
+            "refId": "B"
+          }
+        ],
+        "yAxes": [
+          {"label": "seconds", "min": 0},
+          {"show": false}
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8}
+      },
+      {
+        "id": 7,
+        "title": "Template Usage",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(notification_template_usage_total{success=\"true\"}[5m]) * 60",
+            "legendFormat": "{{template_type}} (Success)",
+            "refId": "A"
+          },
+          {
+            "expr": "rate(notification_template_usage_total{success=\"false\"}[5m]) * 60",
+            "legendFormat": "{{template_type}} (Failed)",
+            "refId": "B"
+          }
+        ],
+        "yAxes": [
+          {"label": "templates/min", "min": 0},
+          {"show": false}
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 16}
+      },
+      {
+        "id": 8,
+        "title": "Provider Errors",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(notification_provider_errors_total[5m]) * 60",
+            "legendFormat": "{{provider_type}} - {{error_type}}",
+            "refId": "A"
+          }
+        ],
+        "yAxes": [
+          {"label": "errors/min", "min": 0},
+          {"show": false}
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 16}
+      },
+      {
+        "id": 9,
+        "title": "Notification Queue Depth",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "notification_queue_depth",
+            "legendFormat": "Queue Depth",
+            "refId": "A"
+          }
+        ],
+        "yAxes": [
+          {"label": "messages", "min": 0},
+          {"show": false}
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 24}
+      },
+      {
+        "id": 10,
+        "title": "Retry Attempts",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(notification_retries_total[5m]) * 60",
+            "legendFormat": "{{channel}} Retries",
+            "refId": "A"
+          }
+        ],
+        "yAxes": [
+          {"label": "retries/min", "min": 0},
+          {"show": false}
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 24}
+      }
+    ]
+  }
+}

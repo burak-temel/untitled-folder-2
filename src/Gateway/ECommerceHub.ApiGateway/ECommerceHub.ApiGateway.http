@@ -1,0 +1,6 @@
+@ECommerceHub.ApiGateway_HostAddress = http://localhost:5102
+
+GET {{ECommerceHub.ApiGateway_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

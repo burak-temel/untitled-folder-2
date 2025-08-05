@@ -1,0 +1,29 @@
+[2025-08-05 17:59:47.826 +03:00 INF] Applying database migrations... {}
+[2025-08-05 17:59:48.395 +03:00 INF] Database migrations applied successfully {}
+[2025-08-05 17:59:48.396 +03:00 INF] Setting up messaging event subscriptions... {}
+[2025-08-05 17:59:48.402 +03:00 INF] Subscribing to stock.reserved queue... {"SourceContext":"ECommerceHub.OrderService.Application.Handlers.Events.StockReservedEventHandler"}
+[2025-08-05 17:59:48.472 +03:00 INF] Connected to RabbitMQ at localhost:5672 {"SourceContext":"ECommerceHub.Shared.Infrastructure.Messaging.SimpleRabbitMqMessageBus"}
+[2025-08-05 17:59:48.505 +03:00 INF] Started consuming messages from stock.reserved {"SourceContext":"ECommerceHub.Shared.Infrastructure.Messaging.SimpleRabbitMqMessageBus"}
+[2025-08-05 17:59:48.506 +03:00 INF] Successfully subscribed to messaging queues {"SourceContext":"ECommerceHub.OrderService.Application.Handlers.Events.StockReservedEventHandler"}
+[2025-08-05 17:59:48.537 +03:00 INF] Starting Order Service API on Development environment {}
+[2025-08-05 17:59:48.577 +03:00 INF] Now listening on: http://localhost:5198 {"EventId":{"Id":14,"Name":"ListeningOnAddress"},"SourceContext":"Microsoft.Hosting.Lifetime"}
+[2025-08-05 17:59:48.577 +03:00 INF] Application started. Press Ctrl+C to shut down. {"SourceContext":"Microsoft.Hosting.Lifetime"}
+[2025-08-05 17:59:48.577 +03:00 INF] Hosting environment: Development {"SourceContext":"Microsoft.Hosting.Lifetime"}
+[2025-08-05 17:59:48.577 +03:00 INF] Content root path: /Users/buraktemel/RiderProjects/ECommerceHub/src/Services/OrderService/ECommerceHub.OrderService.API {"SourceContext":"Microsoft.Hosting.Lifetime"}
+[2025-08-05 18:13:16.436 +03:00 INF] Applying database migrations... {}
+[2025-08-05 18:13:16.964 +03:00 INF] Database migrations applied successfully {}
+[2025-08-05 18:13:16.966 +03:00 INF] Setting up messaging event subscriptions... {}
+[2025-08-05 18:13:16.971 +03:00 INF] Subscribing to messaging queues... {"SourceContext":"ECommerceHub.OrderService.Application.Handlers.Events.StockReservedEventHandler"}
+[2025-08-05 18:13:16.972 +03:00 INF] Subscribing to stock.reserved queue... {"SourceContext":"ECommerceHub.OrderService.Application.Handlers.Events.StockReservedEventHandler"}
+[2025-08-05 18:13:17.000 +03:00 INF] Connected to RabbitMQ at localhost:5672 {"SourceContext":"ECommerceHub.Shared.Infrastructure.Messaging.SimpleRabbitMqMessageBus"}
+[2025-08-05 18:13:17.008 +03:00 INF] Started consuming messages from stock.reserved {"SourceContext":"ECommerceHub.Shared.Infrastructure.Messaging.SimpleRabbitMqMessageBus"}
+[2025-08-05 18:13:17.008 +03:00 INF] Subscribing to stock.availability.confirmed queue... {"SourceContext":"ECommerceHub.OrderService.Application.Handlers.Events.StockReservedEventHandler"}
+[2025-08-05 18:13:17.020 +03:00 INF] Started consuming messages from stock.availability.confirmed {"SourceContext":"ECommerceHub.Shared.Infrastructure.Messaging.SimpleRabbitMqMessageBus"}
+[2025-08-05 18:13:17.020 +03:00 INF] Subscribing to stock.availability.failed queue... {"SourceContext":"ECommerceHub.OrderService.Application.Handlers.Events.StockReservedEventHandler"}
+[2025-08-05 18:13:17.024 +03:00 INF] Started consuming messages from stock.availability.failed {"SourceContext":"ECommerceHub.Shared.Infrastructure.Messaging.SimpleRabbitMqMessageBus"}
+[2025-08-05 18:13:17.024 +03:00 INF] Successfully subscribed to all messaging queues {"SourceContext":"ECommerceHub.OrderService.Application.Handlers.Events.StockReservedEventHandler"}
+[2025-08-05 18:13:17.056 +03:00 INF] Starting Order Service API on Development environment {}
+[2025-08-05 18:13:17.103 +03:00 INF] Now listening on: http://localhost:5198 {"EventId":{"Id":14,"Name":"ListeningOnAddress"},"SourceContext":"Microsoft.Hosting.Lifetime"}
+[2025-08-05 18:13:17.103 +03:00 INF] Application started. Press Ctrl+C to shut down. {"SourceContext":"Microsoft.Hosting.Lifetime"}
+[2025-08-05 18:13:17.103 +03:00 INF] Hosting environment: Development {"SourceContext":"Microsoft.Hosting.Lifetime"}
+[2025-08-05 18:13:17.103 +03:00 INF] Content root path: /Users/buraktemel/RiderProjects/ECommerceHub/src/Services/OrderService/ECommerceHub.OrderService.API {"SourceContext":"Microsoft.Hosting.Lifetime"}

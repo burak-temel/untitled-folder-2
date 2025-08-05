@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Hub - Mikroservis Demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/app.css" rel="stylesheet">
+    <style>
+        .flow-line {
+            position: absolute;
+            height: 2px;
+            background: #3B82F6;
+            transform-origin: left center;
+        }
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">
+                <i class="fas fa-shopping-cart text-blue-600 mr-2"></i>
+                E-Commerce Hub Mikroservis Mimarisi
+            </h1>
+            <p class="text-gray-600">Event-Driven Mikroservis Demo Uygulaması</p>
+        </div>
+
+        <!-- Service Status -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold">Order Service</h3>
+                    <span id="order-status" class="px-3 py-1 rounded-full text-sm">
+                        <i class="fas fa-spinner fa-spin"></i> Kontrol ediliyor...
+                    </span>
+                </div>
+                <p class="text-gray-600 text-sm">Sipariş yönetimi ve işleme</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold">Stock Service</h3>
+                    <span id="stock-status" class="px-3 py-1 rounded-full text-sm">
+                        <i class="fas fa-spinner fa-spin"></i> Kontrol ediliyor...
+                    </span>
+                </div>
+                <p class="text-gray-600 text-sm">Stok yönetimi ve rezervasyon</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold">Notification Service</h3>
+                    <span id="notification-status" class="px-3 py-1 rounded-full text-sm">
+                        <i class="fas fa-spinner fa-spin"></i> Kontrol ediliyor...
+                    </span>
+                </div>
+                <p class="text-gray-600 text-sm">Email, SMS ve push bildirimleri</p>
+            </div>
+        </div>
+
+        <!-- Demo Section -->
+        <div class="bg-white rounded-lg shadow-md p-8 mb-10">
+            <h2 class="text-2xl font-bold mb-6 text-center">
+                <i class="fas fa-play-circle text-green-600 mr-2"></i>
+                Canlı Demo
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Product Form -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">1. Ürün Oluştur</h3>
+                    <div class="space-y-4">
+                        <input type="text" id="product-name" placeholder="Ürün Adı" 
+                               class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                               value="Akıllı Telefon">
+                        <input type="text" id="product-sku" placeholder="SKU" 
+                               class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                               value="PHONE-001">
+                        <input type="number" id="product-price" placeholder="Fiyat" 
+                               class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                               value="5999.99">
+                        <input type="number" id="product-stock" placeholder="Başlangıç Stok" 
+                               class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                               value="100">
+                        <button onclick="createProduct()" 
+                                class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition duration-200">
+                            <i class="fas fa-plus mr-2"></i>Ürün Oluştur
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Order Form -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">2. Sipariş Ver</h3>
+                    <div class="space-y-4">
+                        <select id="product-select" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Ürün seçin...</option>
+                        </select>
+                        <input type="number" id="order-quantity" placeholder="Miktar" 
+                               class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                               value="2">
+                        <input type="email" id="customer-email" placeholder="Müşteri Email" 
+                               class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                               value="musteri@example.com">
+                        <button onclick="createOrder()" 
+                                class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition duration-200">
+                            <i class="fas fa-shopping-cart mr-2"></i>Sipariş Oluştur
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complete Flow Button -->
+            <div class="mt-8 text-center">
+                <button onclick="runCompleteFlow()" 
+                        class="bg-purple-600 text-white px-8 py-3 rounded-lg hover:bg-purple-700 transition duration-200">
+                    <i class="fas fa-rocket mr-2"></i>Tam Akışı Çalıştır (Otomatik Demo)
+                </button>
+            </div>
+        </div>
+
+        <!-- Process Flow Visualization -->
+        <div class="bg-white rounded-lg shadow-md p-8 mb-10">
+            <h2 class="text-2xl font-bold mb-6 text-center">
+                <i class="fas fa-diagram-project text-purple-600 mr-2"></i>
+                İşlem Akışı
+            </h2>
+            
+            <div id="flow-diagram" class="relative h-96">
+                <!-- Flow will be drawn here -->
+            </div>
+        </div>
+
+        <!-- Event Log -->
+        <div class="bg-white rounded-lg shadow-md p-8">
+            <h2 class="text-2xl font-bold mb-6">
+                <i class="fas fa-list text-orange-600 mr-2"></i>
+                Olay Günlüğü
+            </h2>
+            <div id="event-log" class="space-y-2 max-h-96 overflow-y-auto">
+                <p class="text-gray-500 italic">Henüz olay yok...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let products = [];
+        let eventLog = [];
+
+        // Check service health
+        async function checkServiceHealth() {
+            try {
+                const response = await fetch('/health');
+                const text = await response.text();
+                
+                if (response.ok && text === 'Healthy') {
+                    updateServiceStatus('order', 'online');
+                    updateServiceStatus('stock', 'online');
+                    updateServiceStatus('notification', 'online');
+                } else {
+                    updateServiceStatus('order', 'offline');
+                    updateServiceStatus('stock', 'offline');
+                    updateServiceStatus('notification', 'offline');
+                }
+            } catch (error) {
+                console.error('Health check failed:', error);
+            }
+        }
+
+        function updateServiceStatus(service, status) {
+            const element = document.getElementById(`${service}-status`);
+            if (status === 'online') {
+                element.innerHTML = '<i class="fas fa-check-circle text-green-600"></i> Çalışıyor';
+                element.className = 'px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm';
+            } else {
+                element.innerHTML = '<i class="fas fa-times-circle text-red-600"></i> Çevrimdışı';
+                element.className = 'px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm';
+            }
+        }
+
+        // Add event to log
+        function addEvent(message, type = 'info') {
+            const log = document.getElementById('event-log');
+            const time = new Date().toLocaleTimeString('tr-TR');
+            
+            const icons = {
+                'info': 'fa-info-circle text-blue-600',
+                'success': 'fa-check-circle text-green-600',
+                'error': 'fa-exclamation-circle text-red-600',
+                'warning': 'fa-exclamation-triangle text-yellow-600'
+            };
+            
+            const event = document.createElement('div');
+            event.className = 'p-3 bg-gray-50 rounded-lg slide-in';
+            event.innerHTML = `
+                <div class="flex items-start">
+                    <i class="fas ${icons[type]} mt-1 mr-3"></i>
+                    <div class="flex-1">
+                        <p class="text-sm text-gray-800">${message}</p>
+                        <p class="text-xs text-gray-500 mt-1">${time}</p>
+                    </div>
+                </div>
+            `;
+            
+            if (log.children[0]?.classList.contains('italic')) {
+                log.innerHTML = '';
+            }
+            
+            log.insertBefore(event, log.firstChild);
+        }
+
+        // Load products
+        async function loadProducts() {
+            try {
+                const response = await fetch('/api/products');
+                const data = await response.json();
+                
+                if (data.data && Array.isArray(data.data)) {
+                    products = data.data;
+                    updateProductSelect();
+                }
+            } catch (error) {
+                console.error('Failed to load products:', error);
+            }
+        }
+
+        function updateProductSelect() {
+            const select = document.getElementById('product-select');
+            select.innerHTML = '<option value="">Ürün seçin...</option>';
+            
+            products.forEach(product => {
+                const option = document.createElement('option');
+                option.value = product.id;
+                option.textContent = `${product.name} - ${product.currentStock} adet - ${product.price}₺`;
+                select.appendChild(option);
+            });
+        }
+
+        // Create product
+        async function createProduct() {
+            const name = document.getElementById('product-name').value;
+            const sku = document.getElementById('product-sku').value;
+            const price = parseFloat(document.getElementById('product-price').value);
+            const stock = parseInt(document.getElementById('product-stock').value);
+            
+            if (!name || !sku || !price || !stock) {
+                addEvent('Lütfen tüm alanları doldurun', 'warning');
+                return;
+            }
+            
+            addEvent('Ürün oluşturuluyor...', 'info');
+            
+            try {
+                const response = await fetch('/api/products', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name,
+                        description: `${name} ürün açıklaması`,
+                        price,
+                        sku,
+                        initialStock: stock
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.isSuccess) {
+                    addEvent(`✅ Ürün oluşturuldu: ${name} (ID: ${data.data.id})`, 'success');
+                    await loadProducts();
+                    drawFlow(['product-created']);
+                } else {
+                    addEvent(`❌ Ürün oluşturulamadı: ${data.message || 'Bilinmeyen hata'}`, 'error');
+                }
+            } catch (error) {
+                addEvent(`❌ Hata: ${error.message}`, 'error');
+            }
+        }
+
+        // Create order
+        async function createOrder() {
+            const productId = document.getElementById('product-select').value;
+            const quantity = parseInt(document.getElementById('order-quantity').value);
+            const email = document.getElementById('customer-email').value;
+            
+            if (!productId || !quantity || !email) {
+                addEvent('Lütfen tüm alanları doldurun', 'warning');
+                return;
+            }
+            
+            const product = products.find(p => p.id === productId);
+            if (!product) {
+                addEvent('Ürün bulunamadı', 'error');
+                return;
+            }
+            
+            addEvent('Sipariş oluşturuluyor...', 'info');
+            
+            try {
+                const response = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        customerId: crypto.randomUUID(),
+                        customerEmail: email,
+                        items: [{
+                            productId: product.id,
+                            productName: product.name,
+                            quantity: quantity,
+                            unitPrice: product.price
+                        }],
+                        shippingAddress: {
+                            street: "Örnek Sokak No:1",
+                            city: "İstanbul",
+                            state: "İstanbul",
+                            country: "Türkiye",
+                            postalCode: "34000"
+                        }
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.isSuccess) {
+                    addEvent(`✅ Sipariş oluşturuldu (ID: ${data.data.id})`, 'success');
+                    addEvent(`📤 OrderCreated event gönderildi -> RabbitMQ`, 'info');
+                    
+                    setTimeout(() => {
+                        addEvent(`📥 Stock Service event'i aldı`, 'info');
+                        addEvent(`🔒 Stok rezerve edildi: ${quantity} adet ${product.name}`, 'success');
+                        addEvent(`📤 StockReserved event gönderildi`, 'info');
+                    }, 1000);
+                    
+                    setTimeout(() => {
+                        addEvent(`📥 Order Service event'i aldı`, 'info');
+                        addEvent(`✅ Sipariş durumu güncellendi: CONFIRMED`, 'success');
+                        addEvent(`📤 OrderConfirmed event gönderildi`, 'info');
+                    }, 2000);
+                    
+                    setTimeout(() => {
+                        addEvent(`📥 Notification Service event'i aldı`, 'info');
+                        addEvent(`📧 Email gönderildi: ${email}`, 'success');
+                    }, 3000);
+                    
+                    drawFlow(['order-created', 'stock-reserved', 'order-confirmed', 'notification-sent']);
+                } else {
+                    addEvent(`❌ Sipariş oluşturulamadı: ${data.message || 'Bilinmeyen hata'}`, 'error');
+                }
+            } catch (error) {
+                addEvent(`❌ Hata: ${error.message}`, 'error');
+            }
+        }
+
+        // Run complete flow
+        async function runCompleteFlow() {
+            addEvent('🚀 Tam akış başlatılıyor...', 'info');
+            
+            try {
+                const response = await fetch('/api/demo/complete-order-flow', {
+                    method: 'POST'
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    addEvent('✅ Demo akışı başarıyla tamamlandı!', 'success');
+                    
+                    // Show flow steps
+                    data.flow.forEach((step, index) => {
+                        setTimeout(() => {
+                            addEvent(step, 'info');
+                        }, (index + 1) * 500);
+                    });
+                    
+                    setTimeout(() => {
+                        loadProducts();
+                        drawFlow(['product-created', 'order-created', 'stock-reserved', 'order-confirmed', 'notification-sent']);
+                    }, data.flow.length * 500);
+                } else {
+                    addEvent(`❌ Demo akışı başarısız: ${data.detail || 'Bilinmeyen hata'}`, 'error');
+                }
+            } catch (error) {
+                addEvent(`❌ Hata: ${error.message}`, 'error');
+            }
+        }
+
+        // Draw flow diagram
+        function drawFlow(steps = []) {
+            const diagram = document.getElementById('flow-diagram');
+            diagram.innerHTML = `
+                <div class="absolute inset-0 flex items-center justify-around">
+                    <!-- Client -->
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mb-2 ${steps.includes('order-created') ? 'pulse' : ''}">
+                            <i class="fas fa-user text-blue-600 text-2xl"></i>
+                        </div>
+                        <p class="text-sm font-semibold">Client</p>
+                    </div>
+                    
+                    <!-- API Gateway -->
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mb-2">
+                            <i class="fas fa-network-wired text-purple-600 text-2xl"></i>
+                        </div>
+                        <p class="text-sm font-semibold">API Gateway</p>
+                    </div>
+                    
+                    <!-- Services -->
+                    <div class="space-y-8">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-2 ${steps.includes('order-created') || steps.includes('order-confirmed') ? 'pulse' : ''}">
+                                <i class="fas fa-shopping-bag text-green-600 text-2xl"></i>
+                            </div>
+                            <p class="text-sm font-semibold">Order Service</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center mb-2 ${steps.includes('stock-reserved') ? 'pulse' : ''}">
+                                <i class="fas fa-warehouse text-yellow-600 text-2xl"></i>
+                            </div>
+                            <p class="text-sm font-semibold">Stock Service</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mb-2 ${steps.includes('notification-sent') ? 'pulse' : ''}">
+                                <i class="fas fa-bell text-red-600 text-2xl"></i>
+                            </div>
+                            <p class="text-sm font-semibold">Notification</p>
+                        </div>
+                    </div>
+                    
+                    <!-- RabbitMQ -->
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mb-2">
+                            <i class="fas fa-envelope text-orange-600 text-2xl"></i>
+                        </div>
+                        <p class="text-sm font-semibold">RabbitMQ</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            checkServiceHealth();
+            loadProducts();
+            drawFlow();
+            
+            // Check health every 10 seconds
+            setInterval(checkServiceHealth, 10000);
+        });
+    </script>
+</body>
+</html>

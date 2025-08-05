@@ -1,0 +1,6 @@
+@ECommerceHub.NotificationService.API_HostAddress = http://localhost:5084
+
+GET {{ECommerceHub.NotificationService.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,118 @@
+@OrderService_HostAddress = https://localhost:7073
+@OrderService_HostAddress_Http = http://localhost:5198
+
+### Get Service Info
+GET {{OrderService_HostAddress}}/
+Accept: application/json
+
+### Health Check
+GET {{OrderService_HostAddress}}/health
+Accept: application/json
+
+### Create Order
+POST {{OrderService_HostAddress}}/api/v1/orders
+Content-Type: application/json
+X-Correlation-ID: {{$guid}}
+
+{
+  "customerId": "{{$guid}}",
+  "customerInfo": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "john.doe@example.com",
+    "phoneNumber": "+1234567890"
+  },
+  "shippingAddress": {
+    "street": "123 Main Street",
+    "city": "New York",
+    "state": "NY",
+    "postalCode": "10001",
+    "country": "US"
+  },
+  "orderItems": [
+    {
+      "productId": "{{$guid}}",
+      "productName": "Sample Product",
+      "productSku": "SKU-001",
+      "unitPrice": 29.99,
+      "currency": "USD",
+      "quantity": 2
+    },
+    {
+      "productId": "{{$guid}}",
+      "productName": "Another Product",
+      "productSku": "SKU-002",
+      "unitPrice": 19.99,
+      "currency": "USD",
+      "quantity": 1
+    }
+  ],
+  "notes": "Please handle with care",
+  "paymentMethod": "CreditCard"
+}
+
+### Get Order by ID
+GET {{OrderService_HostAddress}}/api/v1/orders/{{orderId}}
+Accept: application/json
+
+### Get Orders (Paginated)
+GET {{OrderService_HostAddress}}/api/v1/orders?page=1&pageSize=10&sortBy=OrderDate&sortDirection=desc
+Accept: application/json
+
+### Get Customer Orders
+GET {{OrderService_HostAddress}}/api/v1/orders/customer/{{customerId}}?page=1&pageSize=10
+Accept: application/json
+
+### Update Order Status
+PUT {{OrderService_HostAddress}}/api/v1/orders/{{orderId}}/status
+Content-Type: application/json
+X-Correlation-ID: {{$guid}}
+
+{
+  "status": "Confirmed",
+  "reason": "Payment verified"
+}
+
+### Ship Order
+PUT {{OrderService_HostAddress}}/api/v1/orders/{{orderId}}/status
+Content-Type: application/json
+X-Correlation-ID: {{$guid}}
+
+{
+  "status": "Shipped",
+  "trackingNumber": "TRK123456789",
+  "expectedDeliveryDate": "2024-01-15T00:00:00Z"
+}
+
+### Cancel Order
+POST {{OrderService_HostAddress}}/api/v1/orders/{{orderId}}/cancel
+Content-Type: application/json
+X-Correlation-ID: {{$guid}}
+
+{
+  "reason": "Customer requested cancellation",
+  "processRefund": true
+}
+
+### Update Payment Status
+PUT {{OrderService_HostAddress}}/api/v1/orders/{{orderId}}/payment
+Content-Type: application/json
+X-Correlation-ID: {{$guid}}
+
+{
+  "paymentStatus": "Paid",
+  "paymentMethod": "CreditCard",
+  "transactionId": "TXN-{{$guid}}"
+}
+
+### Get Order Statistics
+GET {{OrderService_HostAddress}}/api/v1/orders/statistics?fromDate=2024-01-01&toDate=2024-12-31
+Accept: application/json
+
+### Get Order Statistics for Customer
+GET {{OrderService_HostAddress}}/api/v1/orders/statistics?customerId={{customerId}}&fromDate=2024-01-01
+Accept: application/json
+
+### Variables for testing (replace with actual IDs from responses)
+@orderId = 00000000-0000-0000-0000-000000000000
+@customerId = 00000000-0000-0000-0000-000000000000

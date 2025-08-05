@@ -1,0 +1,32 @@
+global:
+  smtp_smarthost: 'mailhog:1025'
+  smtp_from: 'dev-alerts@ecommerce-hub.local'
+  smtp_auth_username: ''
+  smtp_auth_password: ''
+  smtp_require_tls: false
+
+route:
+  group_by: ['alertname']
+  group_wait: 5s
+  group_interval: 5s
+  repeat_interval: 5m  # Shorter intervals for development
+  receiver: 'dev-alerts'
+
+receivers:
+  - name: 'dev-alerts'
+    email_configs:
+      - to: 'developer@ecommerce-hub.local'
+        subject: 'DEV ALERT: {{ .GroupLabels.alertname }}'
+        body: |
+          Development Environment Alert
+          
+          {{ range .Alerts }}
+          Alert: {{ .Annotations.summary }}
+          Description: {{ .Annotations.description }}
+          Instance: {{ .Labels.instance }}
+          Severity: {{ .Labels.severity }}
+          Time: {{ .StartsAt }}
+          {{ end }}
+    webhook_configs:
+      - url: 'http://localhost:8080/dev-alerts'
+        send_resolved: true

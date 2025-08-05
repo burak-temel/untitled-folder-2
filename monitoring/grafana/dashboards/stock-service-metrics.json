@@ -1,0 +1,187 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "Stock Service - Inventory Metrics",
+    "tags": ["stock-service", "inventory-metrics"],
+    "style": "dark",
+    "timezone": "browser",
+    "editable": true,
+    "graphTooltip": 0,
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "refresh": "30s",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Stock Reservations vs Releases",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(stock_reservations_total{success=\"true\"}[5m]) * 60",
+            "legendFormat": "Reservations (Success)",
+            "refId": "A"
+          },
+          {
+            "expr": "rate(stock_reservations_total{success=\"false\"}[5m]) * 60",
+            "legendFormat": "Reservations (Failed)",
+            "refId": "B"
+          },
+          {
+            "expr": "rate(stock_releases_total{success=\"true\"}[5m]) * 60",
+            "legendFormat": "Releases (Success)",
+            "refId": "C"
+          }
+        ],
+        "yAxes": [
+          {"label": "operations/min", "min": 0},
+          {"show": false}
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}
+      },
+      {
+        "id": 2,
+        "title": "Stock Movement Types",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(stock_movements_total[5m]) * 60",
+            "legendFormat": "{{movement_type}}",
+            "refId": "A"
+          }
+        ],
+        "yAxes": [
+          {"label": "movements/min", "min": 0},
+          {"show": false}
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}
+      },
+      {
+        "id": 3,
+        "title": "Current Stock Levels (Top 10 Products)",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "topk(10, current_stock_levels)",
+            "legendFormat": "{{product_name}}",
+            "refId": "A"
+          }
+        ],
+        "yAxes": [
+          {"label": "units", "min": 0},
+          {"show": false}
+        ],
+        "gridPos": {"h": 8, "w": 24, "x": 0, "y": 8}
+      },
+      {
+        "id": 4,
+        "title": "Low Stock Alerts",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "increase(low_stock_alerts_total[1h])",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "thresholds": {
+              "steps": [
+                {"color": "green", "value": 0},
+                {"color": "yellow", "value": 5},
+                {"color": "red", "value": 20}
+              ]
+            },
+            "unit": "short",
+            "min": 0
+          }
+        },
+        "gridPos": {"h": 4, "w": 6, "x": 0, "y": 16}
+      },
+      {
+        "id": 5,
+        "title": "Products Created Today",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "increase(products_created_total[24h])",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "palette-classic"},
+            "unit": "short",
+            "min": 0
+          }
+        },
+        "gridPos": {"h": 4, "w": 6, "x": 6, "y": 16}
+      },
+      {
+        "id": 6,
+        "title": "Stock Processing Times",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, sum(rate(stock_processing_duration_seconds_bucket[5m])) by (le, operation))",
+            "legendFormat": "{{operation}} (95th percentile)",
+            "refId": "A"
+          },
+          {
+            "expr": "histogram_quantile(0.50, sum(rate(stock_processing_duration_seconds_bucket[5m])) by (le, operation))",
+            "legendFormat": "{{operation}} (median)",
+            "refId": "B"
+          }
+        ],
+        "yAxes": [
+          {"label": "seconds", "min": 0},
+          {"show": false}
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 16}
+      },
+      {
+        "id": 7,
+        "title": "Reservation Item Count Distribution",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.50, sum(rate(stock_reservation_items_count_bucket[5m])) by (le))",
+            "legendFormat": "Items per reservation (median)",
+            "refId": "A"
+          },
+          {
+            "expr": "histogram_quantile(0.95, sum(rate(stock_reservation_items_count_bucket[5m])) by (le))",
+            "legendFormat": "Items per reservation (95th percentile)",
+            "refId": "B"
+          }
+        ],
+        "yAxes": [
+          {"label": "items", "min": 0},
+          {"show": false}
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 24}
+      },
+      {
+        "id": 8,
+        "title": "Stock Update Directions",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(stock_updates_total[5m]) * 60",
+            "legendFormat": "{{direction}}",
+            "refId": "A"
+          }
+        ],
+        "yAxes": [
+          {"label": "updates/min", "min": 0},
+          {"show": false}
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 24}
+      }
+    ]
+  }
+}

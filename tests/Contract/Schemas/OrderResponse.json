@@ -1,0 +1,243 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Order Response",
+  "type": "object",
+  "required": [
+    "success",
+    "data",
+    "statusCode"
+  ],
+  "properties": {
+    "success": {
+      "type": "boolean"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "id",
+        "orderNumber",
+        "customerId",
+        "customerInfo",
+        "shippingAddress",
+        "status",
+        "paymentStatus",
+        "orderDate",
+        "subTotal",
+        "taxAmount",
+        "shippingAmount",
+        "discountAmount",
+        "totalAmount",
+        "items"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "orderNumber": {
+          "type": "string",
+          "pattern": "^ORD-\\d{8}-[A-Z0-9]{6}$"
+        },
+        "customerId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "customerInfo": {
+          "type": "object",
+          "required": ["firstName", "lastName", "email", "fullName"],
+          "properties": {
+            "firstName": {
+              "type": "string"
+            },
+            "lastName": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string",
+              "format": "email"
+            },
+            "phoneNumber": {
+              "type": ["string", "null"]
+            },
+            "fullName": {
+              "type": "string"
+            }
+          }
+        },
+        "shippingAddress": {
+          "type": "object",
+          "required": ["street", "city", "state", "postalCode", "country"],
+          "properties": {
+            "street": {
+              "type": "string"
+            },
+            "street2": {
+              "type": ["string", "null"]
+            },
+            "city": {
+              "type": "string"
+            },
+            "state": {
+              "type": "string"
+            },
+            "postalCode": {
+              "type": "string"
+            },
+            "country": {
+              "type": "string"
+            }
+          }
+        },
+        "billingAddress": {
+          "type": "object",
+          "properties": {
+            "street": {
+              "type": "string"
+            },
+            "street2": {
+              "type": ["string", "null"]
+            },
+            "city": {
+              "type": "string"
+            },
+            "state": {
+              "type": "string"
+            },
+            "postalCode": {
+              "type": "string"
+            },
+            "country": {
+              "type": "string"
+            }
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Confirmed", "Processing", "Shipped", "Delivered", "Cancelled", "Returned", "Refunded"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["Pending", "Authorized", "Paid", "Failed", "Cancelled", "Refunded", "PartiallyRefunded"]
+        },
+        "orderDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expectedDeliveryDate": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "shippedDate": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "deliveredDate": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "cancelledDate": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "cancellationReason": {
+          "type": ["string", "null"]
+        },
+        "trackingNumber": {
+          "type": ["string", "null"]
+        },
+        "paymentMethod": {
+          "type": ["string", "null"]
+        },
+        "paymentTransactionId": {
+          "type": ["string", "null"]
+        },
+        "notes": {
+          "type": ["string", "null"]
+        },
+        "subTotal": {
+          "type": "number",
+          "minimum": 0
+        },
+        "taxAmount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "shippingAmount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "discountAmount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "totalAmount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "productId",
+              "productName",
+              "unitPrice",
+              "quantity",
+              "discountAmount",
+              "totalPrice"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "productId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "productName": {
+                "type": "string"
+              },
+              "productSku": {
+                "type": ["string", "null"]
+              },
+              "unitPrice": {
+                "type": "number",
+                "minimum": 0
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "discountAmount": {
+                "type": "number",
+                "minimum": 0
+              },
+              "totalPrice": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "statusCode": {
+      "type": "integer",
+      "enum": [200, 201]
+    },
+    "errors": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "string"
+      }
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,176 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "Order Service - Business Metrics",
+    "tags": ["order-service", "business-metrics"],
+    "style": "dark",
+    "timezone": "browser",
+    "editable": true,
+    "graphTooltip": 0,
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "refresh": "30s",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Orders Created Over Time",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(orders_created_total[5m]) * 300",
+            "legendFormat": "Orders/5min",
+            "refId": "A"
+          }
+        ],
+        "yAxes": [
+          {"label": "orders", "min": 0},
+          {"show": false}
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}
+      },
+      {
+        "id": 2,
+        "title": "Order Value Distribution",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.50, sum(rate(order_value_amount_bucket[5m])) by (le, currency))",
+            "legendFormat": "{{currency}} (50th percentile)",
+            "refId": "A"
+          },
+          {
+            "expr": "histogram_quantile(0.95, sum(rate(order_value_amount_bucket[5m])) by (le, currency))",
+            "legendFormat": "{{currency}} (95th percentile)",
+            "refId": "B"
+          }
+        ],
+        "yAxes": [
+          {"label": "value", "min": 0},
+          {"show": false}
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}
+      },
+      {
+        "id": 3,
+        "title": "Active Orders Count",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "active_orders_count",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "palette-classic"},
+            "unit": "short",
+            "min": 0
+          }
+        },
+        "gridPos": {"h": 4, "w": 6, "x": 0, "y": 8}
+      },
+      {
+        "id": 4,
+        "title": "Order Processing Time",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, sum(rate(order_processing_duration_seconds_bucket[5m])) by (le, operation))",
+            "legendFormat": "{{operation}} (95th percentile)",
+            "refId": "A"
+          },
+          {
+            "expr": "histogram_quantile(0.50, sum(rate(order_processing_duration_seconds_bucket[5m])) by (le, operation))",
+            "legendFormat": "{{operation}} (median)",
+            "refId": "B"
+          }
+        ],
+        "yAxes": [
+          {"label": "seconds", "min": 0},
+          {"show": false}
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 6, "y": 8}
+      },
+      {
+        "id": 5,
+        "title": "Order Status Changes",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(order_status_changes_total[5m]) * 300",
+            "legendFormat": "{{from_status}} → {{to_status}}",
+            "refId": "A"
+          }
+        ],
+        "yAxes": [
+          {"label": "changes/5min", "min": 0},
+          {"show": false}
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 16}
+      },
+      {
+        "id": 6,
+        "title": "Payment Processing",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(payment_processing_total{success=\"true\"}[5m]) * 60",
+            "legendFormat": "Successful",
+            "refId": "A"
+          },
+          {
+            "expr": "rate(payment_processing_total{success=\"false\"}[5m]) * 60",
+            "legendFormat": "Failed",
+            "refId": "B"
+          }
+        ],
+        "yAxes": [
+          {"label": "payments/min", "min": 0},
+          {"show": false}
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 16}
+      },
+      {
+        "id": 7,
+        "title": "Stock Reservations",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(stock_reservations_total{success=\"true\"}[5m]) * 60",
+            "legendFormat": "Successful",
+            "refId": "A"
+          },
+          {
+            "expr": "rate(stock_reservations_total{success=\"false\"}[5m]) * 60",
+            "legendFormat": "Failed",
+            "refId": "B"
+          }
+        ],
+        "yAxes": [
+          {"label": "reservations/min", "min": 0},
+          {"show": false}
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 24}
+      },
+      {
+        "id": 8,
+        "title": "Order Cancellations by Reason",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(orders_cancelled_total[5m]) * 60",
+            "legendFormat": "{{reason}}",
+            "refId": "A"
+          }
+        ],
+        "yAxes": [
+          {"label": "cancellations/min", "min": 0},
+          {"show": false}
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 24}
+      }
+    ]
+  }
+}
